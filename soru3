@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char birinci[102], ikinci[102];
+    int uzunluk1, uzunluk2;
+    int i, eslesen = 0;
+    int uzunOlan;
+    int bulundu = 0, baslangic = -1;
+    double benzerlik;
+
+    printf("Birinci String: ");
+    fgets(birinci, sizeof(birinci), stdin);
+    printf("Ikinci String: ");
+    fgets(ikinci, sizeof(ikinci), stdin);
+
+    /* fgets tarafindan eklenen satir sonu karakterini kaldir. */
+    birinci[strcspn(birinci, "\n")] = '\0';
+    ikinci[strcspn(ikinci, "\n")] = '\0';
+
+    uzunluk1 = (int)strlen(birinci);
+    uzunluk2 = (int)strlen(ikinci);
+
+    /* Ayni indekslerdeki esit karakterleri say. */
+    for (i = 0; i < uzunluk1 && i < uzunluk2; i++) {
+        if (birinci[i] == ikinci[i]) {
+            eslesen++;
+        }
+    }
+
+    /* Ikinci stringi birinci string icinde ara. */
+    if (uzunluk2 == 0) {
+        bulundu = 1;
+        baslangic = 0;
+    } else {
+        for (i = 0; i <= uzunluk1 - uzunluk2; i++) {
+            int j = 0;
+            while (j < uzunluk2 && birinci[i + j] == ikinci[j]) {
+                j++;
+            }
+            if (j == uzunluk2) {
+                bulundu = 1;
+                baslangic = i;
+                break;
+            }
+        }
+    }
+
+    uzunOlan = (uzunluk1 > uzunluk2) ? uzunluk1 : uzunluk2;
+
+    if (uzunOlan == 0) {
+        benzerlik = 100.0;
+    } else {
+        benzerlik = (double)eslesen / uzunOlan * 100.0;
+    }
+
+    printf("\nBirinci String Uzunlugu : %d\n", uzunluk1);
+    printf("Ikinci String Uzunlugu  : %d\n", uzunluk2);
+    printf("Eslesen Karakter Sayisi : %d\n", eslesen);
+    printf("Stringler Ayni Mi       : %s\n",
+           (strcmp(birinci, ikinci) == 0) ? "Evet" : "Hayir");
+    printf("Alt String Bulundu Mu   : %s\n", bulundu ? "Evet" : "Hayir");
+
+    if (bulundu) {
+        printf("Baslangic Indeksi       : %d\n", baslangic);
+    } else {
+        printf("Baslangic Indeksi       : Bulunamadi\n");
+    }
+
+    printf("Benzerlik Orani         : %%%.2f\n", benzerlik);
+
+    return 0;
+}
