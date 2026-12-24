@@ -1,0 +1,98 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_KELIME 151
+#define MAX_UZUNLUK 151
+
+int main() {
+    char metin[152];
+    char kelimeler[MAX_KELIME][MAX_UZUNLUK];
+    int sayilar[MAX_KELIME] = {0};
+    int farkli = 0, toplam = 0;
+    int i = 0, j, k;
+    int enSik = 0;
+
+    printf("En fazla 150 karakterlik metni girin:\n");
+    fgets(metin, sizeof(metin), stdin);
+    metin[strcspn(metin, "\n")] = '\0';
+
+    /* Metindeki kelimeleri ayir ve kucuk harfe cevir. */
+    while (metin[i] != '\0') {
+        char kelime[MAX_UZUNLUK];
+        int uzunluk = 0;
+
+        while (metin[i] == ' ') {
+            i++;
+        }
+
+        if (metin[i] == '\0') {
+            break;
+        }
+
+        while (metin[i] != '\0' && metin[i] != ' ') {
+            char c = metin[i];
+            if (c >= 'A' && c <= 'Z') {
+                c = c + ('a' - 'A');
+            }
+            kelime[uzunluk++] = c;
+            i++;
+        }
+        kelime[uzunluk] = '\0';
+        toplam++;
+
+        /* Kelime daha once eklendi mi? */
+        for (j = 0; j < farkli; j++) {
+            if (strcmp(kelimeler[j], kelime) == 0) {
+                sayilar[j]++;
+                break;
+            }
+        }
+
+        /* Ilk kez goruluyorsa listeye ekle. */
+        if (j == farkli) {
+            strcpy(kelimeler[farkli], kelime);
+            sayilar[farkli] = 1;
+            farkli++;
+        }
+    }
+
+    /* Farkli kelimeleri alfabetik sirala (bubble sort). */
+    for (i = 0; i < farkli - 1; i++) {
+        for (j = 0; j < farkli - 1 - i; j++) {
+            if (strcmp(kelimeler[j], kelimeler[j + 1]) > 0) {
+                char gecici[MAX_UZUNLUK];
+                int geciciSayi = sayilar[j];
+
+                strcpy(gecici, kelimeler[j]);
+                strcpy(kelimeler[j], kelimeler[j + 1]);
+                strcpy(kelimeler[j + 1], gecici);
+
+                sayilar[j] = sayilar[j + 1];
+                sayilar[j + 1] = geciciSayi;
+            }
+        }
+    }
+
+    /* Alfabetik sirada ilk olan, esitlikte ilk secilir. */
+    for (i = 0; i < farkli; i++) {
+        if (sayilar[i] > enSik) {
+            enSik = sayilar[i];
+            k = i;
+        }
+    }
+
+    printf("\nToplam Kelime Sayisi : %d\n", toplam);
+    printf("Farkli Kelime Sayisi : %d\n", farkli);
+    printf("Alfabetik Kelime Listesi:\n");
+
+    for (i = 0; i < farkli; i++) {
+        printf("%-10s : %d\n", kelimeler[i], sayilar[i]);
+    }
+
+    if (farkli > 0) {
+        printf("En Sik Kullanilan Kelime : %s\n", kelimeler[k]);
+        printf("Tekrar Sayisi            : %d\n", enSik);
+    }
+
+    return 0;
+}
