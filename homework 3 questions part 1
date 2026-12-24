@@ -1,0 +1,316 @@
+1.soru
+  #include <stdio.h>
+
+int main(void){ 
+    double a,b; 
+    printf("Iki sayi girin: "); 
+    scanf("%lf%lf",&a,&b);
+    printf("Toplam = %.2f\n",a+b);
+    return 0; 
+
+    return 0;
+}
+
+2.soru   
+#include <stdio.h>
+int main(void){ 
+    double r; const double 
+    PI=3.141592653589793;
+    printf("Yaricap: "); 
+    scanf("%lf",&r);
+    printf("Alan = %.2f\n",PI*r*r); 
+    return 0; 
+}
+3.soru
+  #include <stdio.h>
+int main(void){ 
+    int n;
+    printf("Sayi: "); 
+    scanf("%d",&n); 
+    if(n%2==0) 
+        printf("Cift\n");
+    else 
+        printf("Tek\n"); 
+    return 0; 
+}
+4.soru
+  #include <stdio.h>
+int main(void){ 
+    double t; 
+    printf("Celsius sicaklik: "); 
+    scanf("%lf",&t); 
+    if(t<0) 
+        puts("Donma noktasinin altinda"); 
+    else if(t>0) 
+        puts("Donma noktasinin ustunde"); 
+    else puts("Donma noktasinda");
+    return 0;
+}
+5.soru
+  #include <stdio.h>
+int main(void){ 
+    double f; 
+    printf("Fahrenheit: "); 
+    scanf("%lf",&f);
+    printf("Celsius = %.2f\n",(f-32)*5.0/9.0); 
+    return 0;
+}
+6.soru
+  #include <stdio.h>
+int main(void){ 
+    double feet; 
+    printf("Feet: "); 
+    scanf("%lf",&feet); 
+    printf("Santimetre = %.2f\n",feet*30.48);
+    return 0; 
+}
+7.soru
+  #include <stdio.h>
+int main(void){ 
+    int i; 
+    for(i=1;i<=10;i++)
+        printf("%d\n",i*i);
+    return 0; 
+}
+8.soru
+  // Write and run C online using this editor.
+#include <stdio.h>
+int main(void){ 
+    int low=3,high=9,i,sum=0;
+    for(i=low;i<=high;i++) 
+        sum+=i; 
+    printf("Toplam = %d\n",sum); 
+    return 0;
+}
+9.soru
+  #include <stdio.h>
+int main(void){ 
+    int low,high,num,i; 
+    printf("LOW HIGH NUMBER: "); 
+        scanf("%d%d%d",&low,&high,&num); 
+    if(num==0){
+        puts("NUMBER sifir olamaz");
+        return 1; 
+    } 
+    for(i=low;i<=high;i++)
+        if(i%num==0) 
+            printf("%d ",i); 
+    puts(""); 
+    return 0;
+}
+10.soru
+  #include <stdio.h>
+int main(void){ 
+    double a,b,c,m; 
+    printf("A B C: "); 
+    scanf("%lf%lf%lf",&a,&b,&c); 
+    m=a;
+    if(b>m)m=b; 
+    if(c>m)m=c;
+    printf("En buyuk = %.2f\n",m); 
+    return 0;
+}
+11.soru
+  #include <stdio.h>
+int main(void){ 
+    double x,sum=0,product=1;
+    int i;
+    for(i=1;i<=10;i++){ 
+        printf("%d. sayi: ",i); 
+        scanf("%lf",&x); sum+=x;
+        product*=x;
+    } 
+    printf("Toplam = %.2f\nCarpim = %.2f\n",sum,product); 
+    return 0; 
+}
+12.soru
+  #include <stdio.h>
+int main(void){
+    int low=0,high=100,step=5,i,count=0; 
+    for(i=low;i<=high;i+=step){
+        printf("%d ",i); count++;
+    } 
+    printf("\nAdet = %d\n",count);
+    return 0;
+}
+13.soru
+  #include <stdio.h>
+int main(void){ 
+    int i; 
+    for(i=1;i<=10;i++) 
+        printf("6 x %d = %d\n",i,6*i); 
+        return 0; 
+}
+14.soru
+  #include <stdio.h>
+int main(void){ 
+    int n,i; unsigned long long f=1;
+    printf("N (0-20): ");
+    scanf("%d",&n);
+    if(n<0||n>20){ 
+        puts("Gecersiz n"); 
+        return 1;
+    }
+    for(i=1;i<=n;i++)f*=i;
+    printf("%d! = %llu\n",n,f); 
+    return 0;
+}
+15.soru
+  #include <stdio.h>
+int main(void){ 
+    int n,i;
+    printf("n: "); 
+    scanf("%d",&n); 
+    for(i=n;i>=1;i--) 
+        printf("%d ",i);
+    puts("");
+    return 0; 
+}
+16.soru
+  #include <stdio.h>
+int main(void){
+    int i,sum=0; 
+    for(i=1000;i<=2000;i+=2){
+        printf("%d ",i);
+        sum+=i; 
+    }
+    printf("\nToplam = %d\n",sum);
+    
+    return 0;
+}
+17.soru
+  #include <stdio.h>
+int main(void){
+    int n,i;
+    double s=0; 
+    printf("n (en az 2): "); 
+    scanf("%d",&n); if(n<2){ 
+        puts("n en az 2 olmali"); 
+        return 1;
+    }
+    for(i=2;i<=n;i+=2)s+=1.0/i; 
+        printf("S = %.6f\n",s);
+    return 0;
+}
+18.soru
+  #include <stdio.h>
+int main(void){
+    unsigned int n,t;
+    int bits[32],k=0,i;
+    printf("Onluk sayi: "); 
+    scanf("%u",&n);
+    t=n;
+    if(t==0){
+        puts("Ikilik = 0");
+        return 0; 
+    } 
+    while(t>0){ 
+        bits[k++]=t%2; 
+        t/=2;
+    }
+    printf("Ikilik = ");
+    for(i=k-1;i>=0;i--)
+        printf("%d",bits[i]);
+    puts(""); 
+    return 0; 
+}
+19.soru
+  #include <stdio.h>
+int main(void){ 
+    int n,i; 
+    printf("Sayi: ");
+    scanf("%d",&n);
+    for(i=1;i<=10;i++)
+        printf("%d x %d = %d\n",n,i,n*i); 
+    return 0; 
+}
+20.soru
+  #include <stdio.h>
+int main(void){ 
+    long long n; 
+    int count=0;
+    printf("Sayi: "); 
+    scanf("%lld",&n);
+    if(n<0)n=-n; 
+    if(n==0)count=1; 
+    while(n>0){count++;n/=10;}
+    printf("Basamak sayisi = %d\n",count);
+    return 0; 
+}
+21.soru
+  #include <stdio.h>
+int main(void){ 
+    long long n,t; 
+    int first,last; 
+    printf("Sayi: ");
+    scanf("%lld",&n); 
+    t=n<0?-n:n; last=t%10; 
+    while(t>=10)t/=10;
+    first=(int)t; 
+    printf("Ilk basamak = %d\nSon basamak = %d\n",first,last);
+    return 0;
+}
+22.soru
+  #include <stdio.h>
+int main(void){ 
+    long long n,t,p=1,first,last,middle,result;
+    printf("Sayi: "); 
+    scanf("%lld",&n);
+    t=n<0?-n:n; last=t%10;
+    while(t>=10){t/=10;p*=10;} 
+    first=t; 
+    if(p==1)result=last;
+    else { middle=((n<0?-n:n)%p)/10;
+           result=last*p+middle*10+first; } 
+    if(n<0)result=-result; 
+    printf("Yeni sayi = %lld\n",result);
+    return 0;
+}
+23.soru
+  #include <stdio.h>
+int main(void){  
+    long long n,t,rev=0; 
+    printf("Sayi: ");
+    scanf("%lld",&n); 
+    if(n<0){ 
+        puts("Palindrom degil"); 
+        return 0; }
+    t=n;
+    while(t>0){rev=rev*10+t%10;t/=10;}
+    if(n==rev)puts("Palindrom");
+    else 
+        puts("Palindrom degil"); 
+    return 0;
+}
+24.soru
+  #include <stdio.h>
+int main(void){ 
+    long long n; 
+    int freq[10]={0},i;
+     printf("Sayi: ");
+    scanf("%lld",&n); 
+    if(n<0)n=-n; 
+    if(n==0)freq[0]=1;
+    while(n>0){freq[n%10]++;n/=10;
+              } 
+    for(i=0;i<10;i++)
+        printf("%d rakami: %d kez\n",i,freq[i]);
+    return 0;
+}
+25.soru
+  #include <stdio.h>
+int main(void){  
+    int a,b,r;
+    printf("Iki sayi: ");
+    scanf("%d%d",&a,&b); 
+    if(a<0)a=-a;
+    if(b<0)b=-b;
+    while(b!=0){r=a%b;a=b;b=r;
+ }
+    printf("EBOB = %d\n",a); 
+    return 0; 
+}
+
+  
+  
+  
