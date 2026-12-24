@@ -1,0 +1,52 @@
+// Online C compiler (editor)
+#include <stdio.h>
+
+int main() {
+    char metin[202];
+    char temiz[202];
+    char ters[202];
+    char cozulmus[202];
+    int i, j = 0, uzunluk;
+
+    printf("En fazla 200 karakterlik sifrelenmis metni girin:\n");
+    fgets(metin, sizeof(metin), stdin);
+
+    /* Rakam ve ozel karakterleri sil; harfleri koru. */
+    for (i = 0; metin[i] != '\0'; i++) {
+        char c = metin[i];
+
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+            temiz[j++] = c;
+        }
+    }
+    temiz[j] = '\0';
+    uzunluk = j;
+
+    /* Harfleri ters siraya cevir. */
+    for (i = 0; i < uzunluk; i++) {
+        ters[i] = temiz[uzunluk - 1 - i];
+    }
+    ters[uzunluk] = '\0';
+
+    /* Her harfi alfabede bir onceki harfe donustur. */
+    for (i = 0; i < uzunluk; i++) {
+        char c = ters[i];
+
+        if (c == 'A') {
+            cozulmus[i] = 'Z';
+        } else if (c >= 'B' && c <= 'Z') {
+            cozulmus[i] = c - 1;
+        } else if (c == 'a') {
+            cozulmus[i] = 'z';
+        } else if (c >= 'b' && c <= 'z') {
+            cozulmus[i] = c - 1;
+        }
+    }
+    cozulmus[uzunluk] = '\0';
+
+    printf("\nTemiz Metin   : %s\n", temiz);
+    printf("Ters Metin    : %s\n", ters);
+    printf("Cozulen Mesaj : %s\n", cozulmus);
+
+    return 0;
+}
