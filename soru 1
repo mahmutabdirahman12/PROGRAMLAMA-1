@@ -1,0 +1,84 @@
+#include <stdio.h>
+
+int main() {
+    char metin[202];
+    char temiz[202];
+    int i, j = 0;
+    int kelimeSayisi = 0;
+    int enUzun = 0, mevcutUzun = 0;
+    int baslangic = 0, enUzunBaslangic = 0;
+
+    printf("En fazla 200 karakterlik bir metin girin:\n");
+    fgets(metin, sizeof(metin), stdin);
+
+    /* Harfleri kucult, harf ve bosluk disindakileri sil. */
+    for (i = 0; metin[i] != '\0'; i++) {
+        char c = metin[i];
+
+        if (c >= 'A' && c <= 'Z') {
+            c = c + ('a' - 'A');
+        }
+
+        if ((c >= 'a' && c <= 'z') || c == ' ') {
+            temiz[j++] = c;
+        }
+    }
+    temiz[j] = '\0';
+
+    /* Birden fazla boslugu teke indir ve bastaki bosluklari at. */
+    j = 0;
+    for (i = 0; temiz[i] != '\0'; i++) {
+        if (temiz[i] == ' ') {
+            if (j > 0 && temiz[j - 1] != ' ') {
+                temiz[j++] = ' ';
+            }
+        } else {
+            temiz[j++] = temiz[i];
+        }
+    }
+
+    /* Sondaki boslugu kaldir. */
+    if (j > 0 && temiz[j - 1] == ' ') {
+        j--;
+    }
+    temiz[j] = '\0';
+
+    /* Kelime sayisini ve ilk en uzun kelimeyi bul. */
+    i = 0;
+    while (temiz[i] != '\0') {
+        if (temiz[i] != ' ') {
+            baslangic = i;
+            mevcutUzun = 0;
+
+            while (temiz[i] != '\0' && temiz[i] != ' ') {
+                mevcutUzun++;
+                i++;
+            }
+
+            kelimeSayisi++;
+
+            if (mevcutUzun > enUzun) {
+                enUzun = mevcutUzun;
+                enUzunBaslangic = baslangic;
+            }
+        } else {
+            i++;
+        }
+    }
+
+    printf("\nTemizlenmis Metin : %s\n", temiz);
+    printf("Kelime Sayisi     : %d\n", kelimeSayisi);
+
+    if (kelimeSayisi > 0) {
+        printf("En Uzun Kelime    : ");
+        for (i = enUzunBaslangic; i < enUzunBaslangic + enUzun; i++) {
+            putchar(temiz[i]);
+        }
+        printf("\nKelime Uzunlugu   : %d\n", enUzun);
+    } else {
+        printf("En Uzun Kelime    : Yok\n");
+        printf("Kelime Uzunlugu   : 0\n");
+    }
+
+    return 0;
+}
