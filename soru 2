@@ -1,0 +1,87 @@
+#include <stdio.h>
+
+int main() {
+    char metin[102];
+    char sikistirilmis[205];
+    int frekans[26] = {0};
+    int goruldu[26] = {0};
+    int i, j = 0;
+    int enCok = 0, enCokIndeks = -1;
+    int uzunluk = 0, yeniUzunluk = 0;
+
+    printf("En fazla 100 kucuk harften olusan metni girin:\n");
+    scanf("%100s", metin);
+
+    while (metin[uzunluk] != '\0') {
+        int indeks = metin[uzunluk] - 'a';
+        if (indeks >= 0 && indeks < 26) {
+            frekans[indeks]++;
+            if (!goruldu[indeks]) {
+                goruldu[indeks] = 1;
+            }
+        }
+        uzunluk++;
+    }
+
+    printf("\nKarakter Frekanslari:\n");
+    /* Karakterleri ilk gorulme sirasinda yazdir. */
+    for (i = 0; i < uzunluk; i++) {
+        int indeks = metin[i] - 'a';
+        if (indeks >= 0 && indeks < 26 && goruldu[indeks]) {
+            printf("%c:%d\n", metin[i], frekans[indeks]);
+            goruldu[indeks] = 0;
+        }
+    }
+
+    /* En cok tekrar edeni bul; esitlikte ilk goruleni koru. */
+    for (i = 0; i < uzunluk; i++) {
+        int indeks = metin[i] - 'a';
+        if (indeks >= 0 && indeks < 26 && frekans[indeks] > enCok) {
+            enCok = frekans[indeks];
+            enCokIndeks = indeks;
+        }
+    }
+
+    /* Yalnizca ardisik ayni karakterleri sikistir. */
+    i = 0;
+    while (i < uzunluk) {
+        int sayac = 1;
+        while (i + sayac < uzunluk && metin[i] == metin[i + sayac]) {
+            sayac++;
+        }
+
+        sikistirilmis[j++] = metin[i];
+
+        /* Tekrar sayisini bir veya daha fazla basamakla yaz. */
+        {
+            char rakamlar[12];
+            int adet = 0;
+            int sayi = sayac;
+            do {
+                rakamlar[adet++] = (char)('0' + (sayi % 10));
+                sayi /= 10;
+            } while (sayi > 0);
+
+            while (adet > 0) {
+                sikistirilmis[j++] = rakamlar[--adet];
+            }
+        }
+
+        i += sayac;
+    }
+    sikistirilmis[j] = '\0';
+    yeniUzunluk = j;
+
+    if (enCokIndeks != -1) {
+        printf("En Fazla Tekrar Eden : %c\n", 'a' + enCokIndeks);
+        printf("Tekrar Sayisi        : %d\n", enCok);
+    }
+
+    printf("Sikistirilmis Metin  : %s\n", sikistirilmis);
+    printf("Orijinal Uzunluk     : %d\n", uzunluk);
+    printf("Yeni Uzunluk         : %d\n", yeniUzunluk);
+
+    return 0;
+}
+
+
